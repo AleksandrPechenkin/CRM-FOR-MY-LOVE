@@ -1,0 +1,70 @@
+OZ-pro CRM Agent — установка
+============================
+
+1. Скопируйте .env.example в .env и заполните:
+   - CURSOR_API_KEY  (у вас уже есть)
+   - OZ_EMAIL, OZ_PASSWORD  (когда будете готовы)
+
+2. Зависимости (один раз) — двойной клик или в cmd:
+
+   install.cmd
+
+   (не требует разрешения PowerShell-скриптов)
+
+3. Запуск агента:
+
+   run.cmd --dry-run
+   run.cmd
+
+   Альтернатива в PowerShell (если разрешите скрипты):
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   .\run.ps1 --dry-run
+
+   В .env обязательно:
+   NPX_PATH=C:\Program Files\nodejs\npx.cmd
+
+4. Тест расшифровки (нужен MP3 в папке загрузки):
+
+   run.cmd --transcribe-only загрузки\test.mp3
+
+5. Пробный прогон CRM без записи комментария:
+
+   run.cmd --dry-run
+
+6. Рабочий прогон:
+
+   run.cmd
+
+Браузер сам закрывается, когда скрипт завершается (успех или ошибка).
+Чтобы окно оставалось открытым — в .env:
+  KEEP_BROWSER_OPEN=true
+(включено по умолчанию при --dry-run)
+
+Переменные в .env:
+  DRY_RUN=true       — не отправлять комментарий
+  HEADLESS=true      — браузер без окна
+  MAX_DEALS_PER_RUN=5
+  ONLY_LAST_CALL=true — только последний звонок в заявке
+
+Требуется: Node.js 18+, Python 3.10+, интернет, Cursor API key.
+
+=== GitHub ===
+
+Репозиторий уже инициализирован (git init). Чтобы выложить на GitHub:
+
+1. Войти в GitHub (один раз):
+   gh auth login
+   (выберите GitHub.com, HTTPS, войдите в браузере)
+
+2. Создать репозиторий и отправить код:
+   gh repo create oz-crm-agent --private --source=. --remote=origin --push
+
+   Или своё имя:
+   gh repo create ИМЯ-РЕПО --private --source=. --remote=origin --push
+
+3. Если репозиторий уже создан на сайте github.com:
+   git remote add origin https://github.com/ВАШ_ЛОГИН/oz-crm-agent.git
+   git branch -M main
+   git push -u origin main
+
+Важно: файл .env с паролями в Git не попадает (.gitignore).
